@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111315">
+  <meta name="description" content="Dashboard sistem penjadwalan kelas dan jadwal ujian skripsi.">
+  <title>Sistem Akademik — Penjadwalan</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Roboto', 'Arial', 'sans-serif'] },
+          colors: {
+            ink: '#111315', surface: '#1b1d1f', elevated: '#232629',
+            line: '#363a3e', primary: '#a8c7fa', muted: '#aeb4bb',
+            textmain: '#e5e7eb'
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body class="min-h-screen bg-ink font-sans text-textmain antialiased">
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Beranda Sistem Akademik">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="3.2" y="4.2" width="17.6" height="16.2" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M7.3 2.8v3.1M16.7 2.8v3.1M3.8 9h16.4M7.2 12.4h3M7.2 15.8h6.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-copy"><strong>Sistem Akademik</strong><small>Penjadwalan & layanan akademik</small></span>
+      </a>
+      <div class="connection-wrap" aria-live="polite">
+        <span id="connectionDot" class="connection-dot is-checking"></span>
+        <span id="connectionText">Menghubungkan...</span>
+      </div>
+    </header>
+
+    <main class="main-wrap">
+      <section class="welcome-row">
+        <div>
+          <p class="eyebrow">DASHBOARD AKADEMIK</p>
+          <h1>Kelola jadwal dengan mudah</h1>
+          <p class="welcome-subtitle">Pilih modul untuk melihat dan mengelola jadwal akademik.</p>
+        </div>
+        <div class="today-chip" id="todayLabel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2.8v3.4M17 2.8v3.4M3.5 9h17M5.5 4.8h13a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-12a2 2 0 0 1 2-2Z"/></svg>
+          <span>Hari ini</span>
+        </div>
+      </section>
+
+      <nav class="module-tabs" aria-label="Pilih sistem">
+        <button class="module-tab is-active" type="button" data-module="kelas" aria-selected="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 12 2l9 3.5v13L12 22l-9-3.5v-13Z"/><path d="M3.5 5.8 12 9l8.5-3.2M12 9v12.5M7.5 3.8l9 3.5"/></svg>
+          <span>Sistem Penjadwalan Kelas</span>
+        </button>
+        <button class="module-tab" type="button" data-module="skripsi" aria-selected="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5h11l5 5v12H4v-17Z"/><path d="M14.5 3.8v5h5M7.5 13h9M7.5 16.5h9M7.5 9.5h3"/></svg>
+          <span>Sistem Jadwal Ujian Skripsi</span>
+        </button>
+      </nav>
+
+      <div id="appContent" aria-live="polite">
+        <div class="loading-panel"><span class="loader"></span><span>Memuat data dari backend...</span></div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Sistem Akademik</span><span>•</span><span>Penjadwalan Kelas & Ujian Skripsi</span>
+      </footer>
+    </main>
+  </div>
+  <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script src="./assets/js/config.js"></script>
+  <script src="./assets/js/api.js"></script>
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>
